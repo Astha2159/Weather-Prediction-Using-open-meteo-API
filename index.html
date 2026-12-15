@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Forecast - Real-Time Weather Data</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-cloud-sun"></i> Weather Forecast</h1>
+                <p>Real-time weather data powered by Open-Meteo API</p>
+                <button id="refreshBtn" class="refresh-btn">
+                    <i class="fas fa-sync-alt"></i> Refresh Forecast
+                </button>
+            </div>
+        </header>
+
+        <!-- Current Weather Section -->
+        <section class="current-weather" id="currentWeather">
+            <div class="current-weather-card">
+                <div class="current-weather-main">
+                    <div class="weather-icon" id="currentIcon">☀️</div>
+                    <div class="weather-info">
+                        <h2 id="currentTemp">--°C</h2>
+                        <p id="currentCondition">Loading...</p>
+                        <p class="current-date" id="currentDate">--</p>
+                    </div>
+                </div>
+                <div class="weather-details">
+                    <div class="detail-item">
+                        <i class="fas fa-tint"></i>
+                        <span>Humidity</span>
+                        <span id="currentHumidity">--%</span>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-wind"></i>
+                        <span>Wind Speed</span>
+                        <span id="currentWind">-- km/h</span>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Confidence</span>
+                        <span id="currentProbability">--%</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7-Day Forecast Section -->
+        <section class="forecast-section">
+            <h2><i class="fas fa-calendar-week"></i> 7-Day Forecast</h2>
+            <div class="forecast-container" id="forecastContainer">
+                <!-- Forecast cards will be dynamically generated -->
+            </div>
+        </section>
+
+        <!-- Real-Time Data Info Section -->
+        <section class="analysis-section">
+            <h2><i class="fas fa-satellite"></i> Real-Time Weather Data</h2>
+            <div class="analysis-content">
+                <div class="analysis-card">
+                    <h3>Data Source</h3>
+                    <p>This application fetches real-time weather data from:</p>
+                    <ul>
+                        <li><i class="fas fa-cloud"></i> <strong>Open-Meteo API</strong> - Free weather API</li>
+                        <li><i class="fas fa-globe"></i> Global weather coverage</li>
+                        <li><i class="fas fa-sync"></i> Updated every hour</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Auto-location detection</li>
+                    </ul>
+                </div>
+                <div class="analysis-card">
+                    <h3>Weather Parameters</h3>
+                    <p>Real-time measurements include:</p>
+                    <div class="confidence-levels">
+                        <div class="confidence-item">
+                            <i class="fas fa-thermometer-half" style="color: #FF6B6B;"></i>
+                            <span>Temperature (°C)</span>
+                        </div>
+                        <div class="confidence-item">
+                            <i class="fas fa-tint" style="color: #4ECDC4;"></i>
+                            <span>Humidity (%)</span>
+                        </div>
+                        <div class="confidence-item">
+                            <i class="fas fa-wind" style="color: #95E1D3;"></i>
+                            <span>Wind Speed (km/h)</span>
+                        </div>
+                        <div class="confidence-item">
+                            <i class="fas fa-cloud-rain" style="color: #667eea;"></i>
+                            <span>Weather Conditions</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Loading Overlay -->
+        <div class="loading-overlay" id="loadingOverlay">
+            <div class="loading-spinner">
+                <i class="fas fa-spinner fa-spin"></i>
+                <p>Fetching real-time weather data...</p>
+            </div>
+        </div>
+
+        <!-- Error Message -->
+        <div class="error-message" id="errorMessage">
+            <i class="fas fa-exclamation-triangle"></i>
+            <span id="errorText">Something went wrong. Please try again.</span>
+            <button onclick="hideError()" class="close-error">×</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2025 Weather Forecast App - Powered by Open-Meteo API</p>
+        <p style="font-size: 0.85rem; margin-top: 5px; opacity: 0.8;">
+            Real-time weather data | No API key required | Free & Open Source
+        </p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
